@@ -73,7 +73,7 @@ body {
 .heart-bullets {
   list-style: none;
   padding-left: 0;
-  color: pink;
+  color: #123524;
   font-size: clamp(1rem, 1vw + 0.7rem, 1.15rem);
 }
 
@@ -88,7 +88,7 @@ body {
   position: absolute;
   left: 0;
   top: 0;
-  color: #06D001; /* 06D001 #FF0B55 */
+  color: pink; /* 06D001 #FF0B55 */
   font-size: 1.2rem;
   line-height: 1;
 }
