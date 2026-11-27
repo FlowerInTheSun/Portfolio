@@ -1,30 +1,86 @@
-body {
-    background-color: #FFD6BA /*#EFE3C2*/;
-    font-family: 'Helvetica';
-    font-size: 19px;
-	color: #123524;
+* {
+  box-sizing: border-box;
 }
 
-.foot {
-    background-color: #059212;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    padding: 5px;
-	color: pink;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FEE7FC; /* #EFE3C2 #FFD6BA */
+  font-family: 'Helvetica', sans-serif;
+  font-size: clamp(16px, 1vw + 13px, 20px);
+  color: #123524;
+  margin: 0;
+}
+
+.topnav {
+  background-color: #059212;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 16px);
+  padding: clamp(8px, 1.5vw, 16px) clamp(10px, 2.5vw, 28px);
+  font-family: "Segoe Script", cursive;
+}
+
+.topnav a {
+  color: pink;
+  text-decoration: none;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(46px, 6vw, 54px);
+  padding: clamp(10px, 1.4vw, 14px) clamp(14px, 2vw, 24px);
+  font-size: clamp(1rem, 1.1vw + 0.7rem, 1.25rem);
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+}
+
+.topnav a:hover {
+  background-color: #06D001;
+  color: pink;
+}
+
+.topnav a.active {
+  background-color: #399918;
+  color: pink;
+}
+
+.hero {
+  text-align: center;
+  background: linear-gradient(to right, #F72C5B, #FF748B);
+  color: #27391C;
+  padding: clamp(24px, 5vw, 48px) clamp(14px, 3vw, 28px);
+  border-radius: 8px;
+  margin-bottom: clamp(1.2rem, 3vw, 2.2rem);
+}
+
+.hero-title {
+  font-size: clamp(1.85rem, 3.5vw + 0.8rem, 3rem);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.2vw + 0.7rem, 1.3rem);
+  margin-top: clamp(8px, 1.2vw, 14px);
 }
 
 .heart-bullets {
   list-style: none;
   padding-left: 0;
-  color: #123524;
-  font-size: 1.1rem;
+  color: pink;
+  font-size: clamp(1rem, 1vw + 0.7rem, 1.15rem);
 }
 
 .heart-bullets li {
   position: relative;
   padding-left: 1.8rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: clamp(0.55rem, 1vw, 0.8rem);
 }
 
 .heart-bullets li::before {
@@ -32,71 +88,34 @@ body {
   position: absolute;
   left: 0;
   top: 0;
-  color: #FF0B55 /*06D001*/;
+  color: #06D001; /* 06D001 #FF0B55 */
   font-size: 1.2rem;
   line-height: 1;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-.hero {
+.foot {
+  background-color: #059212;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   text-align: center;
-  background: linear-gradient(to right, #F72C5B, #FF748B);
-  color: #27391C;
-  padding: 40px 20px;
-  border-radius: 8px;
-  margin-bottom: 2rem;
+  padding: clamp(8px, 1.5vw, 14px) clamp(12px, 2.5vw, 24px);
+  color: #F40BE0;
+  font-family: "Segoe Script", cursive;
+  font-size: clamp(0.95rem, 1vw + 0.65rem, 1.15rem);
 }
 
-.hero-title {
-  font-size: 2.8rem;
-  margin: 0;
-}
+/* Stack links full-width on narrow phones */
+@media screen and (max-width: 540px) {
+  .topnav {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.hero-subtitle {
-  font-size: 1.2rem;
-  margin-top: 10px;
-}
-
-
-.topnav {
-    background-color: #059212;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    padding: 10px;
-}
-
-.topnav a {
-    float: left;
-    display: block;
-    text-align: center;
-    padding: 14px;
-    text-decoration: none;
-    font-size: 17px;
-}
-
-.topnav a.right {
-    float:right;
-}
-
-.topnav a:hover {
-    background-color: #06D001;
-    color: pink;
-}
-
-.topnav a.active {
-    background-color: #399918;
-    color: pink;
-}
-
-nav .topnav a {
-    color: pink;
-    text-decoration: none;
-    padding: 10px 20px;
-    margin: 0 10px;
-    font-size: 1.1rem;
-    transition: background-color 0.3s ease;
+  .topnav a {
+    width: 100%;
+    min-height: 52px;
+    justify-content: flex-start;
+    padding: 14px 18px;
+  }
 }
